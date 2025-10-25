@@ -476,7 +476,7 @@ Total:                 ~420 hours
 
 ### Contributors
 
-**Project Lead:** Arun Kumar Mourougappane
+**Project Lead:** Arunkumar Mourougappane
 
 **Contributions Welcome:**
 
