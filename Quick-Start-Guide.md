@@ -74,6 +74,7 @@ Type 'help' for available commands
 ```
 
 This displays all available commands including:
+
 - WiFi operations (`scan`, `connect`, `status`)
 - Configuration management (`ap config`, `station config`)
 - Web interface (`webserver start`)
@@ -125,32 +126,35 @@ Access the configuration page at: http://192.168.1.100/config
 
 ### Quick Commands Reference
 
-| Command | Description |
-|---------|-------------|
-| `scan` | Scan for WiFi networks |
-| `connect "SSID" "password"` | Connect to WiFi |
-| `status` | Show system information |
-| `webserver start` | Launch web interface |
-| `ap config "SSID" "password" auto` | Save AP configuration |
+| Command                                 | Description                |
+| --------------------------------------- | -------------------------- |
+| `scan`                                  | Scan for WiFi networks     |
+| `connect "SSID" "password"`             | Connect to WiFi            |
+| `status`                                | Show system information    |
+| `webserver start`                       | Launch web interface       |
+| `ap config "SSID" "password" auto`      | Save AP configuration      |
 | `station config "SSID" "password" auto` | Save Station configuration |
-| `channel scan` | Analyze WiFi spectrum |
-| `reset` | Restart device |
+| `channel scan`                          | Analyze WiFi spectrum      |
+| `reset`                                 | Restart device             |
 
 ## Troubleshooting
 
 ### Common Issues
 
 **Device not connecting to WiFi:**
+
 - Verify SSID and password are correct
 - Check WiFi network is 2.4GHz (ESP32 doesn't support 5GHz)
 - Use `status` command to check connection details
 
 **Serial monitor shows garbled text:**
+
 - Ensure baud rate is set to 115200
 - Try different USB cable
 - Press reset button after connecting
 
 **Web interface not accessible:**
+
 - Ensure device is connected to same network
 - Check IP address with `status` command
 - Try accessing via AP mode first

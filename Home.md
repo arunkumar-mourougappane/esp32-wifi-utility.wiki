@@ -6,7 +6,7 @@
 
 ### Key Highlights
 
-- ✅ **Configuration Persistence**: Save AP and Station settings that survive reboots  
+- ✅ **Configuration Persistence**: Save AP and Station settings that survive reboots
 - ✅ **Simplified Architecture**: Stable loop-based design replaces complex RTOS system
 - ✅ **Instant Mode Switching**: Toggle between AP/Station modes without reboot (2s vs 10s+)
 - ✅ **Responsive Web Interface**: Mobile-optimized browser configuration with hamburger menu
@@ -18,7 +18,7 @@
 ### 🏁 Getting Started
 
 - **[Quick Start Guide](Quick-Start-Guide)** - Get up and running in minutes
-- **[Hardware Setup](Hardware-Setup)** - Supported boards and requirements  
+- **[Hardware Setup](Hardware-Setup)** - Supported boards and requirements
 - **[Installation Guide](Installation-Guide)** - Step-by-step setup instructions
 
 ### 💾 Configuration & Management
@@ -50,13 +50,13 @@
 ## 🚀 **Ready to Get Started?**
 
 1. **First Time Users**: Start with the [Quick Start Guide](Quick-Start-Guide) for a step-by-step walkthrough
-2. **Existing Users**: Check the [Migration Guide](Migration-Guide) for v4.2.0 upgrade instructions  
+2. **Existing Users**: Check the [Migration Guide](Migration-Guide) for v4.2.0 upgrade instructions
 3. **Developers**: Explore the [API Reference](API-Reference) and [Development Guide](Development-Guide)
 
 ## 📊 **Project Status**
 
 - **Current Version**: v4.2.0 - Stable Release
-- **Architecture**: Simplified loop-based design  
+- **Architecture**: Simplified loop-based design
 - **Testing Coverage**: Comprehensive unit and integration tests
 - **Documentation**: Complete user guides and API reference
 - **Support**: Active development and community support
@@ -69,4 +69,4 @@
 
 ---
 
-*For detailed information on any topic, click the links in the Documentation Navigation section above.*
+_For detailed information on any topic, click the links in the Documentation Navigation section above._

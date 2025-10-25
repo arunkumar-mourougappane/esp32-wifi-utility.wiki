@@ -31,12 +31,12 @@ Configure your ESP32 to automatically start as an Access Point on boot:
 
 ### AP Configuration Commands
 
-| Command | Description |
-|---------|-------------|
-| `ap config "SSID" "password" [channel] [auto]` | Save AP configuration |
-| `ap config load` | Display saved AP configuration |
-| `ap config clear` | Clear saved AP configuration |
-| `ap start` | Start AP with saved settings |
+| Command                                        | Description                    |
+| ---------------------------------------------- | ------------------------------ |
+| `ap config "SSID" "password" [channel] [auto]` | Save AP configuration          |
+| `ap config load`                               | Display saved AP configuration |
+| `ap config clear`                              | Clear saved AP configuration   |
+| `ap start`                                     | Start AP with saved settings   |
 
 ### Configuration Parameters
 
@@ -85,12 +85,12 @@ Configure your ESP32 to automatically connect to a WiFi network on boot:
 
 ### Station Configuration Commands
 
-| Command | Description |
-|---------|-------------|
-| `station config "SSID" "password" [auto]` | Save station configuration |
-| `station config load` | Display saved station configuration |
-| `station config clear` | Clear saved station configuration |
-| `station connect` | Connect using saved settings |
+| Command                                   | Description                         |
+| ----------------------------------------- | ----------------------------------- |
+| `station config "SSID" "password" [auto]` | Save station configuration          |
+| `station config load`                     | Display saved station configuration |
+| `station config clear`                    | Clear saved station configuration   |
+| `station connect`                         | Connect using saved settings        |
 
 ### Configuration Parameters
 
@@ -125,17 +125,20 @@ Configure your ESP32 to automatically connect to a WiFi network on boot:
 The system follows this priority order during startup:
 
 ### 1. AP Configuration Check (Priority 1)
+
 - If saved AP config exists AND auto-start is enabled
 - **Action**: Start in Access Point mode
 - **Result**: Creates WiFi hotspot using saved settings
 
 ### 2. Station Configuration Check (Priority 2)
+
 - If no AP auto-start configured
 - If saved Station config exists AND auto-connect is enabled
 - **Action**: Connect to saved WiFi network
 - **Result**: Joins existing network as a client
 
 ### 3. Default Mode (Priority 3)
+
 - No saved configurations OR auto flags disabled
 - **Action**: Start in IDLE mode
 - **Result**: Manual configuration required
@@ -166,6 +169,7 @@ The system follows this priority order during startup:
 All passwords are automatically encoded using base64 before NVS storage:
 
 **Security Features:**
+
 - Passwords converted to base64 before storage
 - Never stored as plain text in NVS
 - Only decoded when needed for WiFi operations
@@ -173,6 +177,7 @@ All passwords are automatically encoded using base64 before NVS storage:
 - Web interface never transmits passwords in plain text
 
 **Security Benefits:**
+
 - Not readable strings in flash memory dumps
 - Enhanced privacy in configuration interfaces
 - Secure transmission in web forms
@@ -198,6 +203,7 @@ WiFi.softAP(ssid, actualPassword);  // Use decoded password
 Access the comprehensive configuration interface at: **http://[device-ip]/config**
 
 **Access Point Section:**
+
 - SSID input field (1-32 characters)
 - Password input field (8-63 characters, masked)
 - Channel selector (1-13)
@@ -205,12 +211,14 @@ Access the comprehensive configuration interface at: **http://[device-ip]/config
 - Save/Clear configuration buttons
 
 **Station Section:**
+
 - SSID input field for target network
 - Password input field (masked for security)
 - Auto-connect toggle switch
 - Save/Clear configuration buttons
 
 **Instant Mode Switching:**
+
 - Toggle between AP and Station modes without reboot
 - Uses saved configurations automatically
 - 2-second operation vs 10+ second reboot time
@@ -227,12 +235,14 @@ Access the comprehensive configuration interface at: **http://[device-ip]/config
 ### Upgrading to v4.2.0
 
 **From v4.1.0 and earlier:**
+
 - All existing commands continue to work unchanged
 - New configuration persistence is optional - use if desired
 - No breaking changes to existing functionality
 - Enhanced stability with simplified architecture
 
 **Benefits of Upgrading:**
+
 - ✅ Configuration persistence eliminates manual setup after power cycles
 - ✅ Instant mode switching without reboots
 - ✅ Enhanced security with base64 password encoding
@@ -251,16 +261,19 @@ Access the comprehensive configuration interface at: **http://[device-ip]/config
 ### Common Issues
 
 **Configuration not persisting:**
+
 - Verify `auto` flag is included when saving
 - Check available NVS storage with `status` command
 - Clear old configurations if storage is full
 
 **Device not auto-connecting:**
+
 - Confirm auto-connect is enabled: `station config load`
 - Verify WiFi network is available and in range
 - Check password accuracy (clear and re-save if needed)
 
 **Base64 encoding issues:**
+
 - Passwords are automatically encoded - no manual encoding needed
 - Use only printable ASCII characters in passwords
 - Avoid very long passwords (keep under 60 characters)
@@ -268,6 +281,7 @@ Access the comprehensive configuration interface at: **http://[device-ip]/config
 ### Storage Management
 
 **Check NVS Usage:**
+
 ```bash
 > status
 NVS Usage: 2.1KB used, 97.9KB free (2.1%)
@@ -275,6 +289,7 @@ Configurations: AP=saved, Station=saved
 ```
 
 **Clear All Configurations:**
+
 ```bash
 > ap config clear
 > station config clear
@@ -292,7 +307,7 @@ bool loadAPConfig(APConfig& config);
 bool clearAPConfig();
 bool hasAPConfig();
 
-// Station Configuration  
+// Station Configuration
 bool saveStationConfig(const StationConfig& config);
 bool loadStationConfig(StationConfig& config);
 bool clearStationConfig();
@@ -315,7 +330,7 @@ struct APConfig {
 
 struct StationConfig {
     char ssid[33];        // Target network name
-    char password[64];    // Network password (base64 encoded) 
+    char password[64];    // Network password (base64 encoded)
     bool autoConnect;     // Auto-connect on boot
 };
 ```
