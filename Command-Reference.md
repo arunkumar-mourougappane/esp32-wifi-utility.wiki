@@ -701,6 +701,130 @@ Available pages:
   - /channels (Channel Analysis)
 ```
 
+## Signal Strength Monitor Commands (NEW v4.2.1)
+
+### `signal show`
+
+Display real-time signal strength of connected network.
+
+**Syntax:**
+
+```
+signal show
+signal status
+```
+
+**Description:**
+
+- Shows RSSI (dBm) of current connection
+- Displays quality percentage and rating
+- Visual signal strength meter
+- Instant measurement (<100ms)
+
+**Example:**
+
+```bash
+> signal show
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Signal Strength Information
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Network:  HomeWiFi [CONNECTED]
+RSSI:     -65 dBm
+Quality:  70% (Fair)
+Signal:   [████████████████████████████░░░░░░░░░░░░]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+**Signal Quality Ratings:**
+
+- **Excellent** (100%): -30 to -50 dBm
+- **Good** (80-100%): -50 to -60 dBm
+- **Fair** (60-80%): -60 to -70 dBm
+- **Weak** (40-60%): -70 to -80 dBm
+- **Very Weak** (<40%): Below -80 dBm
+
+### `signal scan`
+
+Scan and display signal strength of all nearby networks.
+
+**Syntax:**
+
+```
+signal scan
+```
+
+**Description:**
+
+- Performs WiFi scan (1-3 seconds)
+- Shows up to 20 strongest networks
+- Displays RSSI, quality, and visual meters
+- Indicates connected network
+
+**Example:**
+
+```bash
+> signal scan
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Nearby Networks Signal Strength
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. HomeWiFi                      -65 dBm   70%  Fair [CONNECTED]
+    [████████████████████████████░░░░░░░░░░░░]
+ 2. NeighborNetwork               -72 dBm   56%  Weak
+    [██████████████████████░░░░░░░░░░░░░░░░░░]
+ 3. CoffeeShop_Guest              -80 dBm   40%  Very Weak
+    [████████████████░░░░░░░░░░░░░░░░░░░░░░░░]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Found 3 networks
+```
+
+### `signal monitor`
+
+Start continuous real-time signal monitoring.
+
+**Syntax:**
+
+```
+signal monitor
+signal monitor start
+signal monitor stop
+```
+
+**Description:**
+
+- Updates every 5 seconds
+- Shows timestamp, RSSI, and quality
+- Compact visual meter (10 bars)
+- Press any key to stop
+
+**Example:**
+
+```bash
+> signal monitor
+Signal monitoring active. Press any key to stop.
+
+[00:01:25] HomeWiFi: -65 dBm | 70% | Fair
+          Signal: [███████░░░]
+[00:01:30] HomeWiFi: -64 dBm | 72% | Fair
+          Signal: [███████░░░]
+[00:01:35] HomeWiFi: -66 dBm | 68% | Fair
+          Signal: [███████░░░]
+
+# Stop monitoring
+> signal monitor stop
+Monitoring stopped
+```
+
+**Use Cases:**
+
+- **Troubleshooting**: Check if signal is adequate
+- **Positioning**: Find optimal device/router placement
+- **Site Survey**: Map signal coverage
+- **Stability Testing**: Monitor for fluctuations
+
+---
+
 ## Channel Analysis Commands (Advanced)
 
 ### `channel scan [quick|detailed]`

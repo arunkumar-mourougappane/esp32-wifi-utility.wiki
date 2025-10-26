@@ -17,6 +17,7 @@
 
 ### 📊 Features
 * [WiFi Scanning](WiFi-Scanning-Analysis)
+* [Signal Strength Monitor](Signal-Strength-Monitor)
 * [Channel Analysis](Channel-Analysis)
 * [Performance Testing](Performance-Testing)
 

@@ -120,9 +120,10 @@ Access the configuration page at: http://192.168.1.100/config
 
 1. **[Configuration Persistence](Configuration-Persistence)** - Save AP and Station settings
 2. **[Web Configuration Interface](Web-Configuration-Interface)** - Browser-based management
-3. **[WiFi Scanning & Analysis](WiFi-Scanning-Analysis)** - Network discovery and evaluation
-4. **[Channel Analysis](Channel-Analysis)** - Spectrum optimization
-5. **[Performance Testing](Performance-Testing)** - Latency and throughput analysis
+3. **[Signal Strength Monitor](Signal-Strength-Monitor)** - Real-time RSSI monitoring *(NEW v4.2.1)*
+4. **[WiFi Scanning & Analysis](WiFi-Scanning-Analysis)** - Network discovery and evaluation
+5. **[Channel Analysis](Channel-Analysis)** - Spectrum optimization
+6. **[Performance Testing](Performance-Testing)** - Latency and throughput analysis
 
 ### Quick Commands Reference
 
@@ -131,6 +132,8 @@ Access the configuration page at: http://192.168.1.100/config
 | `scan`                                  | Scan for WiFi networks     |
 | `connect "SSID" "password"`             | Connect to WiFi            |
 | `status`                                | Show system information    |
+| `signal show`                           | Display signal strength    |
+| `signal scan`                           | Scan nearby signals        |
 | `webserver start`                       | Launch web interface       |
 | `ap config "SSID" "password" auto`      | Save AP configuration      |
 | `station config "SSID" "password" auto` | Save Station configuration |

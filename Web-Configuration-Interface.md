@@ -32,7 +32,7 @@ Connect to WiFi: ESP32-WiFi-ABCD1234
 
 ## Available Pages
 
-The web interface includes 8 professional pages:
+The web interface includes 9 professional pages:
 
 ### 1. Home Dashboard (`/`)
 
@@ -63,28 +63,36 @@ The web interface includes 8 professional pages:
 - Signal strength and security assessment
 - Real-time scanning with progress indicators
 
-### 5. Analysis Dashboard (`/analysis`)
+### 5. **Signal Strength Monitor (`/signal`) - NEW in v4.2.1**
+
+- Real-time RSSI monitoring of connected network
+- Nearby networks signal scanning
+- Graphical signal meters with color coding
+- Auto-refreshing display (3-second updates)
+- Quality percentage and ratings
+
+### 6. Analysis Dashboard (`/analysis`)
 
 - Unified network testing hub
 - Channel analysis and recommendations
 - Performance testing suite access
 - Network optimization tools
 
-### 6. iPerf Testing (`/iperf`)
+### 7. iPerf Testing (`/iperf`)
 
 - Bandwidth and throughput analysis
 - Server mode for receiving tests
 - Performance metrics and statistics
 - Network capacity evaluation
 
-### 7. Latency Testing (`/latency`)
+### 8. Latency Testing (`/latency`)
 
 - Network performance and jitter analysis
 - Real-time latency monitoring
 - Connection quality assessment
 - Performance trending and statistics
 
-### 8. Channel Analysis (`/channels`)
+### 9. Channel Analysis (`/channels`)
 
 - Complete spectrum analysis
 - AI-powered channel recommendations
@@ -277,12 +285,84 @@ POST /mode/switch         # Instant mode switching (AP/Station)
 GET  /mode/status         # Current mode and configuration status
 ```
 
+**Signal Monitoring (NEW v4.2.1):**
+
+```http
+GET  /signal              # Signal monitor page UI
+GET  /signal/api?current=1  # JSON current signal data
+GET  /signal/api?scan=1     # JSON nearby networks signal data
+```
+
 **System Information:**
 
 ```http
 GET  /api/status          # JSON system status
 GET  /api/networks        # JSON network scan results
 GET  /api/config          # JSON current configuration
+```
+
+### Signal Monitoring API
+
+**Get Current Signal Strength:**
+
+```javascript
+fetch('/signal/api?current=1')
+  .then(response => response.json())
+  .then(data => {
+    console.log(`Network: ${data.ssid}`);
+    console.log(`RSSI: ${data.rssi} dBm`);
+    console.log(`Quality: ${data.quality}% (${data.qualityText})`);
+  });
+```
+
+**Response Format:**
+
+```json
+{
+  "connected": true,
+  "ssid": "HomeWiFi",
+  "rssi": -65,
+  "quality": 70,
+  "qualityText": "Fair",
+  "timestamp": 12345678
+}
+```
+
+**Scan Nearby Networks:**
+
+```javascript
+fetch('/signal/api?scan=1')
+  .then(response => response.json())
+  .then(data => {
+    console.log(`Found ${data.count} networks`);
+    data.networks.forEach(net => {
+      console.log(`${net.ssid}: ${net.rssi} dBm (${net.quality}%)`);
+    });
+  });
+```
+
+**Response Format:**
+
+```json
+{
+  "count": 3,
+  "networks": [
+    {
+      "ssid": "HomeWiFi",
+      "rssi": -65,
+      "quality": 70,
+      "qualityText": "Fair",
+      "connected": true
+    },
+    {
+      "ssid": "NeighborNetwork",
+      "rssi": -72,
+      "quality": 56,
+      "qualityText": "Weak",
+      "connected": false
+    }
+  ]
+}
 ```
 
 ### JavaScript Integration
