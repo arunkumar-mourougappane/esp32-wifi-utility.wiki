@@ -31,6 +31,7 @@
 
 - **[WiFi Scanning & Analysis](WiFi-Scanning-Analysis)** - Network discovery and evaluation
 - **[Signal Strength Monitor](Signal-Strength-Monitor)** - Real-time signal monitoring and analysis
+- **[Port Scanner](Port-Scanner)** - Network security auditing and service discovery
 - **[Channel Analysis](Channel-Analysis)** - Spectrum analysis and optimization
 - **[Performance Testing](Performance-Testing)** - Latency and throughput analysis
 

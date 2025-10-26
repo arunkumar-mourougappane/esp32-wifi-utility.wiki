@@ -32,7 +32,7 @@ Connect to WiFi: ESP32-WiFi-ABCD1234
 
 ## Available Pages
 
-The web interface includes 9 professional pages:
+The web interface includes 10 professional pages:
 
 ### 1. Home Dashboard (`/`)
 
@@ -71,28 +71,36 @@ The web interface includes 9 professional pages:
 - Auto-refreshing display (3-second updates)
 - Quality percentage and ratings
 
-### 6. Analysis Dashboard (`/analysis`)
+### 6. **Port Scanner (`/portscan`) - NEW in v4.3.0**
+
+- Network security auditing tool
+- TCP port scanning with service identification
+- Multiple scan modes (Common, Well-Known, Custom, All Ports)
+- Real-time progress tracking
+- Open port detection and service names
+
+### 7. Analysis Dashboard (`/analysis`)
 
 - Unified network testing hub
 - Channel analysis and recommendations
 - Performance testing suite access
 - Network optimization tools
 
-### 7. iPerf Testing (`/iperf`)
+### 8. iPerf Testing (`/iperf`)
 
 - Bandwidth and throughput analysis
 - Server mode for receiving tests
 - Performance metrics and statistics
 - Network capacity evaluation
 
-### 8. Latency Testing (`/latency`)
+### 9. Latency Testing (`/latency`)
 
 - Network performance and jitter analysis
 - Real-time latency monitoring
 - Connection quality assessment
 - Performance trending and statistics
 
-### 9. Channel Analysis (`/channels`)
+### 10. Channel Analysis (`/channels`)
 
 - Complete spectrum analysis
 - AI-powered channel recommendations
@@ -291,6 +299,16 @@ GET  /mode/status         # Current mode and configuration status
 GET  /signal              # Signal monitor page UI
 GET  /signal/api?current=1  # JSON current signal data
 GET  /signal/api?scan=1     # JSON nearby networks signal data
+```
+
+**Port Scanning (NEW v4.3.0):**
+
+```http
+GET  /portscan            # Port scanner page UI
+GET  /portscan/start?ip=<target>&type=<scan_type>  # Start scan
+GET  /portscan/stop       # Stop current scan
+GET  /portscan/status     # JSON scan status and results
+GET  /portscan/api?gateway=1  # Get gateway IP
 ```
 
 **System Information:**
