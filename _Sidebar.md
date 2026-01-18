@@ -3,41 +3,38 @@
 ## 📡 ESP32 WiFi Utility
 
 ### 🏠 Main
+
 * [Home](Home)
 * [Quick Start](Quick-Start-Guide)
+* [FAQ](FAQ)
 
 ### 📦 Setup
+
 * [Hardware Setup](Hardware-Setup)
 * [Installation Guide](Installation-Guide)
 
-### ⚙️ Configuration
-* [Command Reference](Command-Reference)
-* [Web Interface](Web-Configuration-Interface)
-* [Configuration Persistence](Configuration-Persistence)
-
 ### 📊 Features
-* [WiFi Scanning](WiFi-Scanning-Analysis)
-* [Signal Strength Monitor](Signal-Strength-Monitor)
-* [Port Scanner](Port-Scanner)
-* [Channel Analysis](Channel-Analysis)
-* [Performance Testing](Performance-Testing)
 
-### 💻 Development
-* [API Reference](API-Reference)
+* [Features Overview](Features)
+* [WiFi Scanning](WiFi-Scanning)
+* [Signal Monitor](Signal-Monitor)
+* [Channel Analysis](Channel-Analysis)
+* [Port Scanner](Port-Scanner)
+* [Network Performance](Network-Performance)
+* [TFT Display](TFT-Display)
+
+### ⚙️ Configuration
+
+* [Web Interface](Web-Interface)
+* [Command Reference](Command-Reference)
+* [Configuration System](Configuration-System)
+
+### 📘 Guides
+
+* [Security Guide](Security-Guide)
 * [Development Guide](Development-Guide)
 * [Migration Guide](Migration-Guide)
 
-### 🆘 Support
-* [FAQ](FAQ)
-* [Troubleshooting](Troubleshooting)
-* [Project Statistics](Project-Statistics)
+### 📝 Releases
 
-### 🔗 Links
-* [GitHub Repo](https://github.com/arunkumar-mourougappane/esp32-wifi-utility)
-* [Report Issue](https://github.com/arunkumar-mourougappane/esp32-wifi-utility/issues)
-* [Discussions](https://github.com/arunkumar-mourougappane/esp32-wifi-utility/discussions)
-
----
-
-**Version:** 4.2.0  
-**License:** MIT
+* [Version History](Version-History)

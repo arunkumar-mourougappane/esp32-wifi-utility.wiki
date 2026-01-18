@@ -7,6 +7,5 @@
 
 ---
 
-<sub>ESP32 WiFi Utility v4.2.0 • MIT License • © Arunkumar Mourougappane</sub>
-
+<sub>ESP32 WiFi Utility v6.0.0 • MIT License • © Arunkumar Mourougappane</sub>
 </div>
